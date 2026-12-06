@@ -36,10 +36,10 @@ int choose_move(const Player *p, int led, Suit trump, int player, int winner, Ca
         if (!valid_move(p, i, led)) continue;
         Card c = p->cards[i];
         int cost = c.rank + (c.suit == trump ? 20 : 0);
-        if (low == -1 || cost < p->cards[low].rank + (p->cards[low].suit == trump ? 20 : 0)) low = i;
+        if (low == -1 || cost <(int)p->cards[low].rank + (p->cards[low].suit == trump ? 20 : 0)) low = i;
         if (high == -1 || c.rank > p->cards[high].rank) high = i;
         if (winner != -1 && beats(c, best, trump) &&
-            (win == -1 || cost < p->cards[win].rank + (p->cards[win].suit == trump ? 20 : 0))) win = i;
+            (win == -1 || cost <(int)p->cards[win].rank + (p->cards[win].suit == trump ? 20 : 0))) win = i;
     }
     if (winner == -1) return high;
     if (winner % 2 == player % 2) return low;
